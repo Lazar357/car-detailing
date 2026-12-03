@@ -5,12 +5,12 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Table(name = "customer")
@@ -23,15 +23,18 @@ public class Customer {
     private Integer id;
 
     @NotBlank(message = "Ime i prezime su obavezni")
-    @Column(nullable = false)
+    @Size(max = 100, message = "Ime i prezime je predugačko")
+    @Column(nullable = false, length = 100)
     private String name;
 
     @Email(message = "Email nije validan")
-    @Column(nullable = false, unique = true)
+    @Size(max = 254, message = "Email je predugačak")
+    @Column(nullable = false, unique = true, length = 254)
     private String email;
 
     @NotBlank(message = "Broj telefona je obavezan")
-    @Column(nullable = false)
+    @Pattern(regexp = "^\\+?[0-9][0-9\\s\\-/]{5,19}$", message = "Broj telefona nije validan")
+    @Column(nullable = false, length = 20)
     private String phone;
 
     @Column(nullable = false, updatable = false)
@@ -42,10 +45,6 @@ public class Customer {
 
     @JsonIgnore
     private LocalDateTime deletedAt;
-
-    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonIgnore
-    private List<Booking> bookings;
 
     @PrePersist
     protected void onCreate() {

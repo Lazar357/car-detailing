@@ -1,8 +1,9 @@
 package rs.ac.signidunum.repo;
 
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import rs.ac.signidunum.entity.Booking;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -12,7 +13,13 @@ import java.util.Optional;
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Integer> {
 
-    List<Booking> findByDeletedAtIsNull();
+    @EntityGraph(attributePaths = "customer")
+    List<Booking> findByDeletedAtIsNullOrderByDateAscTimeAsc();
+
+    @EntityGraph(attributePaths = "customer")
     Optional<Booking> findByIdAndDeletedAtIsNull(Integer id);
-    boolean existsByDateAndTime(LocalDate date, LocalTime time);
+
+    boolean existsByDateAndTimeAndDeletedAtIsNull(LocalDate date, LocalTime time);
+
+    boolean existsByCustomerIdAndDeletedAtIsNull(Integer customerId);
 }

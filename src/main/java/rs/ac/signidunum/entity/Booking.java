@@ -2,6 +2,7 @@ package rs.ac.signidunum.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,11 +26,21 @@ public class Booking {
     @Column(nullable = false)
     private LocalTime time;
 
-    @Column(nullable = false)
-    private String service;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ServiceType service;
 
     @Column(nullable = false)
+    @Size(max = 100, message = "Naziv vozila je predugačak")
     private String vehicle;
+
+    /**
+     * Unique key for the active time slot. It is set when a booking is created/updated
+     * and cleared on soft delete so a deleted booking does not hold the slot forever.
+     * A nullable unique column is used because MySQL does not support partial indexes.
+     */
+    @Column(unique = true, length = 40)
+    private String slotKey;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -39,9 +50,14 @@ public class Booking {
     @JsonIgnore
     private LocalDateTime deletedAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by")
+    private User createdBy;
 
     @PrePersist
     protected void onCreate() {

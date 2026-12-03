@@ -9,9 +9,16 @@ import java.util.Optional;
 public interface CustomerRepository extends JpaRepository<Customer, Integer> {
 
     List<Customer> findByDeletedAtIsNull();
+
     Optional<Customer> findByIdAndDeletedAtIsNull(Integer id);
-    boolean existsByEmailAndDeletedAtIsNull(String email);
-    Optional<Customer> findByPhone(String phone);
 
+    Optional<Customer> findFirstByPhoneAndDeletedAtIsNullOrderByIdDesc(String phone);
 
+    Optional<Customer> findFirstByPhoneOrderByIdDesc(String phone);
+
+    Optional<Customer> findFirstByEmailIgnoreCaseAndDeletedAtIsNullOrderByIdDesc(String email);
+
+    Optional<Customer> findFirstByEmailIgnoreCaseOrderByIdDesc(String email);
+
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Integer id);
 }

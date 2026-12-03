@@ -4,16 +4,19 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
+import rs.ac.signidunum.entity.ServiceType;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
+
 @Getter
 @Setter
 public class BookingRequest {
-    @NotBlank(message = "Izaberite tip servisa")
-    private String service;
+    @NotNull(message = "Izaberite tip servisa")
+    private ServiceType service;
 
     @NotNull(message = "Izaberite datum rezervacije")
-    @FutureOrPresent
+    @FutureOrPresent(message = "Datum rezervacije ne može biti u prošlosti")
     private LocalDate date;
 
     @NotNull(message = "Izaberite vreme rezervacije")
@@ -24,6 +27,6 @@ public class BookingRequest {
     private CustomerDTO customer;
 
     @NotBlank(message = "Unesite vase vozilo")
+    @Size(max = 100, message = "Naziv vozila je predugačak")
     private String vehicle;
-
 }
