@@ -27,7 +27,7 @@ jobs:
       - name: Prepare SSH
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
 
@@ -39,9 +39,9 @@ jobs:
             "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.DEPLOY_PATH }}/app.jar.tmp"
 
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "mv '${{ secrets.DEPLOY_PATH }}/app.jar.tmp' '${{ secrets.DEPLOY_PATH }}/app.jar' && sudo systemctl restart car-detailing"
+            "mv '${{ secrets.DEPLOY_PATH }}/app.jar.tmp' '${{ secrets.DEPLOY_PATH }}/app.jar' && sudo systemctl restart car-detailing.service"
 
       - name: Verify deployment
         run: |
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "sudo systemctl is-active car-detailing"
+            "sudo systemctl is-active car-detailing.service"
