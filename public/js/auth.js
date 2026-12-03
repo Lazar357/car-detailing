@@ -9,7 +9,11 @@
         window.location.protocol === 'file:' ||
         ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
             ['5500', '5501', '63342', '63343', '3000', '5173'].includes(window.location.port));
-    const API_BASE = isLocalLiveServer ? 'http://localhost:8080' : window.location.origin;
+    const metaApiBase = document.querySelector('meta[name="api-base"]');
+    const configuredApiBase = (window.APP_CONFIG && window.APP_CONFIG.apiBase) ||
+        (metaApiBase && metaApiBase.content) || '';
+    const API_BASE = (configuredApiBase ||
+        (isLocalLiveServer ? 'http://localhost:8080' : window.location.origin)).replace(/\/+$/, '');
 
     function getToken() {
         return localStorage.getItem(TOKEN_KEY);
@@ -90,11 +94,28 @@
                         headers.set('Authorization', 'Bearer ' + currentToken);
                     }
                     nextInit.headers = headers;
-                    return originalFetch(input, nextInit);
+                    return originalFetch(input, nextInit).then(response => {
+                        if (response.status === 401 && !url.includes('/api/auth/login')) {
+                            clearSession();
+                        }
+                        return response;
+                    });
                 }
                 return originalFetch(input, init);
             };
             window.__authFetchPatched = true;
+        }
+        if (window.axios && !window.__authAxiosPatched) {
+            window.axios.interceptors.response.use(
+                response => response,
+                error => {
+                    if (error?.response?.status === 401) {
+                        clearSession();
+                    }
+                    return Promise.reject(error);
+                }
+            );
+            window.__authAxiosPatched = true;
         }
     }
 
@@ -130,7 +151,13 @@
 
         if (user) {
             const roleLabel = user.role === 'ADMIN' ? 'Admin' : 'Korisnik';
+            const onMyBookings = window.location.pathname.endsWith('/my-bookings.html');
+            const myBookingsLink = onMyBookings ? '' : `
+                <a href="${ROOT_PREFIX}my-bookings.html" class="btn btn-dark-soft btn-sm me-2 mb-2 mb-lg-0">
+                    <i class="fa-solid fa-calendar-check me-1"></i>Moje rezervacije
+                </a>`;
             item.innerHTML = `
+                ${myBookingsLink}
                 <span class="badge ${user.role === 'ADMIN' ? 'bg-warning text-dark' : 'bg-info text-dark'} me-2">
                     ${roleLabel}
                 </span>

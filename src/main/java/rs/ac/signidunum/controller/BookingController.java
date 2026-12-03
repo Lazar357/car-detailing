@@ -9,6 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import rs.ac.signidunum.dto.BookingRequest;
 import rs.ac.signidunum.dto.BookingResponse;
+import rs.ac.signidunum.dto.BookingStatusUpdateRequest;
 import rs.ac.signidunum.dto.BookingUpdateRequest;
 import rs.ac.signidunum.entity.User;
 import rs.ac.signidunum.service.BookingService;
@@ -26,6 +27,11 @@ public class BookingController {
     @GetMapping
     public ResponseEntity<List<BookingResponse>> getAllBookings() {
         return ResponseEntity.ok(bookingService.getAllBookings());
+    }
+
+    @GetMapping("/mine")
+    public ResponseEntity<List<BookingResponse>> getMyBookings(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(bookingService.getMyBookings(user));
     }
 
     @GetMapping("/check")
@@ -53,6 +59,20 @@ public class BookingController {
             @PathVariable Integer id,
             @Valid @RequestBody BookingUpdateRequest request) {
         return ResponseEntity.ok(bookingService.updateBooking(id, request));
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<BookingResponse> cancelBooking(
+            @PathVariable Integer id,
+            @AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(bookingService.cancelBooking(id, user));
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<BookingResponse> updateStatus(
+            @PathVariable Integer id,
+            @Valid @RequestBody BookingStatusUpdateRequest request) {
+        return ResponseEntity.ok(bookingService.updateStatus(id, request));
     }
 
     @DeleteMapping("/{id}")

@@ -7,13 +7,12 @@
     <script>document.documentElement.style.visibility = 'hidden';</script>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/site.css">
     
     <style>
-        body {
-            background-color: var(--bs-dark-bg-subtle);
-        }
-        
         .form-section {
             max-width: 800px;
             margin: 30px auto;
@@ -106,17 +105,6 @@
                     </div>
                 </div>
 
-                <div class="row mb-4">
-                    <h4 class="section-title">Dodatne informacije</h4>
-                    
-                    <div class="col-12 mb-3">
-                        <label for="notes" class="form-label">
-                            <i class="fas fa-sticky-note me-2"></i>Napomene
-                        </label>
-                        <textarea class="form-control" id="notes" rows="4" style="resize: none;"></textarea>
-                    </div>
-                </div>
-
                 <div class="d-grid gap-3 d-md-flex justify-content-md-end mt-4">
                     <button type="button" class="btn btn-outline-secondary btn-back" onclick="window.history.back()">
                         <i class="fas fa-arrow-left me-2"></i>Nazad
@@ -131,6 +119,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../js/ui.js"></script>
     <script src="../js/auth.js"></script>
     
     <script>
@@ -153,7 +142,6 @@
                 document.getElementById('name').value = customer.name || '';
                 document.getElementById('phone').value = customer.phone || '';
                 document.getElementById('email').value = customer.email || '';
-                document.getElementById('notes').value = customer.notes || '';
 
                 document.getElementById('loadingSpinner').style.display = 'none';
                 document.getElementById('editCustomerForm').style.display = 'block';
@@ -175,8 +163,7 @@
                 const formData = {
                     name: document.getElementById('name').value.trim(),
                     phone: document.getElementById('phone').value.trim(),
-                    email: document.getElementById('email').value.trim(),
-                    notes: document.getElementById('notes').value.trim()
+                    email: document.getElementById('email').value.trim()
                 };
                 if (!formData.name || !formData.phone) {
                     throw new Error('Ime i telefon su obavezna polja');
@@ -198,10 +185,10 @@
         });
 
         function showSuccess(message) {
-            alert(message); 
+            UI.toast(message, 'success');
         }
         function showError(message) {
-            alert(message); 
+            UI.toast(message, 'danger');
         }
     </script>
 </body>

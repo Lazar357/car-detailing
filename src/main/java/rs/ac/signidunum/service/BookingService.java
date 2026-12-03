@@ -2,18 +2,22 @@ package rs.ac.signidunum.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import rs.ac.signidunum.dto.BookingRequest;
 import rs.ac.signidunum.dto.BookingResponse;
+import rs.ac.signidunum.dto.BookingStatusUpdateRequest;
 import rs.ac.signidunum.dto.BookingUpdateRequest;
 import rs.ac.signidunum.dto.CustomerDTO;
 import rs.ac.signidunum.entity.Booking;
+import rs.ac.signidunum.entity.BookingStatus;
 import rs.ac.signidunum.entity.Customer;
 import rs.ac.signidunum.entity.Role;
 import rs.ac.signidunum.entity.User;
 import rs.ac.signidunum.exception.ConflictException;
 import rs.ac.signidunum.exception.ResourceNotFoundException;
+import rs.ac.signidunum.exception.UnauthorizedException;
 import rs.ac.signidunum.repo.BookingRepository;
 import rs.ac.signidunum.repo.CustomerRepository;
 import rs.ac.signidunum.util.TextUtils;
@@ -41,19 +45,28 @@ public class BookingService {
     }
 
     @Transactional(readOnly = true)
+    public List<BookingResponse> getMyBookings(User actingUser) {
+        requireUser(actingUser);
+        return bookingRepository
+                .findByCreatedBy_IdAndDeletedAtIsNullOrderByDateDescTimeDesc(actingUser.getId()).stream()
+                .map(BookingResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public BookingResponse getBookingById(Integer id) {
         return BookingResponse.from(getBookingEntity(id));
     }
 
     @Transactional(readOnly = true)
     public boolean isSlotAvailable(LocalDate date, LocalTime time) {
-        return !bookingRepository.existsByDateAndTimeAndDeletedAtIsNull(date, time);
+        return !slotTaken(date, time);
     }
 
     @Transactional
     public BookingResponse createBooking(BookingRequest request, User actingUser) {
         validateSlot(request.getDate(), request.getTime(), true);
-        if (bookingRepository.existsByDateAndTimeAndDeletedAtIsNull(request.getDate(), request.getTime())) {
+        if (slotTaken(request.getDate(), request.getTime())) {
             throw new ConflictException("Već postoji rezervacija u tom terminu");
         }
 
@@ -62,6 +75,7 @@ public class BookingService {
         Booking booking = new Booking();
         booking.setCustomer(customer);
         booking.setService(request.getService());
+        booking.setStatus(BookingStatus.CONFIRMED);
         booking.setDate(request.getDate());
         booking.setTime(request.getTime());
         booking.setVehicle(request.getVehicle().trim());
@@ -78,8 +92,8 @@ public class BookingService {
 
         boolean slotChanged = !booking.getDate().equals(request.getDate())
                 || !booking.getTime().equals(request.getTime());
-        if (slotChanged && bookingRepository.existsByDateAndTimeAndDeletedAtIsNull(
-                request.getDate(), request.getTime())) {
+        boolean reactivating = booking.getStatus() == BookingStatus.CANCELLED;
+        if ((slotChanged || reactivating) && slotTaken(request.getDate(), request.getTime())) {
             throw new ConflictException("Već postoji rezervacija u tom terminu");
         }
 
@@ -88,11 +102,74 @@ public class BookingService {
         booking.setService(request.getService());
         booking.setVehicle(request.getVehicle().trim());
         booking.setSlotKey(slotKey(request.getDate(), request.getTime()));
+        if (reactivating) {
+            // Editing a cancelled booking brings it back to life.
+            booking.setStatus(BookingStatus.CONFIRMED);
+        }
         if (request.getCustomer() != null) {
             updateCustomerDetails(booking.getCustomer(), request.getCustomer());
         }
         booking.setUpdatedAt(LocalDateTime.now());
 
+        return persist(booking);
+    }
+
+    /**
+     * Cancel a booking. A regular user may only cancel their own bookings.
+     * The row is kept for history but the time slot is released.
+     */
+    @Transactional
+    public BookingResponse cancelBooking(Integer id, User actingUser) {
+        requireUser(actingUser);
+        Booking booking = getBookingEntity(id);
+
+        if (actingUser.getRole() == Role.USER) {
+            boolean owner = booking.getCreatedBy() != null
+                    && actingUser.getId().equals(booking.getCreatedBy().getId());
+            if (!owner) {
+                throw new AccessDeniedException("Možete otkazati samo sopstvene rezervacije");
+            }
+            if (LocalDateTime.of(booking.getDate(), booking.getTime()).isBefore(LocalDateTime.now())) {
+                throw new ConflictException("Termin je već prošao i ne može se otkazati");
+            }
+        }
+
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new ConflictException("Rezervacija je već otkazana");
+        }
+        if (booking.getStatus() == BookingStatus.COMPLETED) {
+            throw new ConflictException("Završena rezervacija se ne može otkazati");
+        }
+
+        booking.setStatus(BookingStatus.CANCELLED);
+        booking.setSlotKey(null);
+        booking.setUpdatedAt(LocalDateTime.now());
+        return BookingResponse.from(bookingRepository.save(booking));
+    }
+
+    /**
+     * Administrative status change (confirm, complete, mark as no-show,
+     * cancel or re-activate). Re-activating checks that the slot is still free.
+     */
+    @Transactional
+    public BookingResponse updateStatus(Integer id, BookingStatusUpdateRequest request) {
+        Booking booking = getBookingEntity(id);
+        BookingStatus target = request.getStatus();
+        if (booking.getStatus() == target) {
+            return BookingResponse.from(booking);
+        }
+
+        if (target == BookingStatus.CANCELLED) {
+            booking.setSlotKey(null);
+        } else if (booking.getStatus() == BookingStatus.CANCELLED) {
+            if (slotTaken(booking.getDate(), booking.getTime())) {
+                throw new ConflictException("Termin više nije slobodan");
+            }
+            booking.setSlotKey(slotKey(booking.getDate(), booking.getTime()));
+        }
+
+        booking.setStatus(target);
+        booking.setUpdatedAt(LocalDateTime.now());
         return persist(booking);
     }
 
@@ -115,6 +192,17 @@ public class BookingService {
     private Booking getBookingEntity(Integer id) {
         return bookingRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Nije nadjena rezervacija sa id: " + id));
+    }
+
+    private boolean slotTaken(LocalDate date, LocalTime time) {
+        return bookingRepository.existsByDateAndTimeAndStatusNotAndDeletedAtIsNull(
+                date, time, BookingStatus.CANCELLED);
+    }
+
+    private void requireUser(User user) {
+        if (user == null) {
+            throw new UnauthorizedException("Potrebna je prijava za pristup.");
+        }
     }
 
     private Customer resolveCustomer(CustomerDTO request, User actingUser) {

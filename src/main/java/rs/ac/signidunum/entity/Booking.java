@@ -30,6 +30,11 @@ public class Booking {
     @Column(nullable = false, length = 20)
     private ServiceType service;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20,
+            columnDefinition = "varchar(20) not null default 'CONFIRMED'")
+    private BookingStatus status = BookingStatus.CONFIRMED;
+
     @Column(nullable = false)
     @Size(max = 100, message = "Naziv vozila je predugačak")
     private String vehicle;
@@ -62,6 +67,9 @@ public class Booking {
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
+        if (this.status == null) {
+            this.status = BookingStatus.CONFIRMED;
+        }
     }
 
     @PreUpdate

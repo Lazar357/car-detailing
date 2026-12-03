@@ -6,9 +6,11 @@ A full-stack web application for managing a car detailing business. This project
 
 - **Customer Management**: Create, read, update, and delete customer profiles.
 - **Booking System**: Schedule detailing services for specific customers.
+- **User Portal**: Registered users can see and cancel their own bookings.
+- **Booking Lifecycle**: Confirmed, completed, cancelled and no-show states managed by admins.
 - **Service Packages**: Support for different detailing levels (Basic, Standard, Premium).
 - **Validation**: Server-side validation for all inputs.
-- **Responsive UI**: Web-based interface for easy navigation and management.
+- **Responsive UI**: Dark, mobile-friendly interface with shared design system.
 - **Global Exception Handling**: Robust error management for seamless user experience.
 
 ## 🛠 Tech Stack
@@ -84,6 +86,21 @@ A full-stack web application for managing a car detailing business. This project
    - Frontend: `http://localhost:8080/index.html`
    - API Base URL: `http://localhost:8080/api`
 
+## 🔒 Production notes
+
+- Copy `.env.example` to `.env` and replace every placeholder, especially `JWT_SECRET`
+  (minimum 32 characters) and the optional `ADMIN_*` credentials used to seed the first admin.
+- Add your real frontend origin(s) to `CORS_ALLOWED_ORIGINS`; the defaults only allow localhost.
+- The frontend normally calls the same origin it is served from. If you host the static files on a
+  different domain, add this to each page (or set `window.APP_CONFIG.apiBase` before `auth.js`):
+  ```html
+  <meta name="api-base" content="https://api.your-domain.com">
+  ```
+- Build a runnable artifact with `./mvnw clean package` and run it with
+  `java -jar target/car-detailing-0.0.1-SNAPSHOT.jar`.
+- Keep `JPA_DDL_AUTO=update` only for development; for a managed database prefer explicit
+  schema migrations.
+
 ## 🛣 API Endpoints
 
 ### Authentication (`/api/auth`)
@@ -100,13 +117,18 @@ A full-stack web application for managing a car detailing business. This project
 
 ### Bookings (`/api/booking`)
 - `GET /api/booking` - Retrieve all bookings (admin only).
+- `GET /api/booking/mine` - Retrieve the authenticated user's own bookings.
 - `GET /api/booking/{id}` - Get a specific booking (admin only).
 - `GET /api/booking/check?date=&time=` - Check slot availability (user or admin).
 - `POST /api/booking` - Create a booking (user or admin). For `USER` accounts the customer data is taken from the authenticated account, so a user can only book in their own name.
 - `PUT /api/booking/{id}` - Update a booking (admin only).
-- `DELETE /api/booking/{id}` - Cancel a booking (admin only).
+- `POST /api/booking/{id}/cancel` - Cancel a booking (owner or admin). The slot is released immediately.
+- `PATCH /api/booking/{id}/status` - Change booking status (admin only).
+- `DELETE /api/booking/{id}` - Permanently remove a booking from the listing (admin only).
 
-Business rules enforced by the server: bookings are available Monday–Friday, 08:00–17:00, in 30-minute slots, and the same slot cannot be booked twice.
+Booking statuses: `PENDING`, `CONFIRMED` (default for new bookings), `COMPLETED`, `CANCELLED`, `NO_SHOW`.
+
+Business rules enforced by the server: bookings are available Monday–Friday, 08:00–17:00, in 30-minute slots, and the same slot cannot be booked twice (cancelled bookings do not block a slot).
 
 ## 📂 Project Structure
 
@@ -115,7 +137,9 @@ Business rules enforced by the server: bookings are available Monday–Friday, 0
 - `src/main/java/.../service`: Business logic layer.
 - `src/main/java/.../repo`: JPA repositories.
 - `src/main/java/.../dto`: Data Transfer Objects.
-- `public/`: Frontend assets (HTML, CSS, JS, Images).
+- `public/`: Frontend assets (HTML, shared `css/site.css`, JS, images).
+- `public/js/auth.js`: JWT session handling, guarded pages and API base resolution.
+- `public/js/ui.js`: shared toasts, confirmation dialogs and formatters.
 - `databases/`: SQL scripts for database initialization.
 
 ## 📝 License

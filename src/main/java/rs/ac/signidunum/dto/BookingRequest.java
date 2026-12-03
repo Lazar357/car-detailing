@@ -23,7 +23,6 @@ public class BookingRequest {
     private LocalTime time;
 
     @Valid
-    @NotNull(message = "Unesite podatke korisnika")
     private CustomerDTO customer;
 
     @NotBlank(message = "Unesite vase vozilo")
