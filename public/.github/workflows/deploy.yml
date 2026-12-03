@@ -39,9 +39,9 @@ jobs:
             "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.DEPLOY_PATH }}/app.jar.tmp"
 
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "mv '${{ secrets.DEPLOY_PATH }}/app.jar.tmp' '${{ secrets.DEPLOY_PATH }}/app.jar' && sudo systemctl restart myapp"
+            "mv '${{ secrets.DEPLOY_PATH }}/app.jar.tmp' '${{ secrets.DEPLOY_PATH }}/app.jar' && sudo systemctl restart car-detailing"
 
       - name: Verify deployment
         run: |
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "sudo systemctl is-active myapp"
+            "sudo systemctl is-active car-detailing"
