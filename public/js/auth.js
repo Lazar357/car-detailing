@@ -150,15 +150,16 @@
         item.className = 'nav-item d-flex align-items-center ms-lg-3 my-2 my-lg-0';
 
         if (user) {
-            const roleLabel = user.role === 'ADMIN' ? 'Admin' : 'Korisnik';
+            const isAdmin = user.role === 'ADMIN';
+            const roleLabel = isAdmin ? 'Admin' : 'Korisnik';
             const onMyBookings = window.location.pathname.endsWith('/my-bookings.html');
-            const myBookingsLink = onMyBookings ? '' : `
+            const myBookingsLink = (!isAdmin && !onMyBookings) ? `
                 <a href="${ROOT_PREFIX}my-bookings.html" class="btn btn-dark-soft btn-sm me-2 mb-2 mb-lg-0">
                     <i class="fa-solid fa-calendar-check me-1"></i>Moje rezervacije
-                </a>`;
+                </a>` : '';
             item.innerHTML = `
                 ${myBookingsLink}
-                <span class="badge ${user.role === 'ADMIN' ? 'bg-warning text-dark' : 'bg-info text-dark'} me-2">
+                <span class="badge ${isAdmin ? 'bg-warning text-dark' : 'bg-info text-dark'} me-2">
                     ${roleLabel}
                 </span>
                 <span class="navbar-text text-light me-3 small">${escapeHtml(user.name || user.email)}</span>
@@ -189,11 +190,16 @@
     }
 
     function applyAdminVisibility(user) {
-        if (user && user.role === 'ADMIN') {
+        const isAdmin = !!(user && user.role === 'ADMIN');
+        if (isAdmin) {
             document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('d-none'));
         } else {
             document.querySelectorAll('.admin-only').forEach(el => el.classList.add('d-none'));
         }
+        // Hide public-facing nav links for admin users
+        document.querySelectorAll('.user-nav-only').forEach(el => {
+            el.classList.toggle('d-none', isAdmin);
+        });
     }
 
     async function initPublicPage(options) {

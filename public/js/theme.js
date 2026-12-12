@@ -12,10 +12,13 @@
       nav.classList.toggle('navbar-dark', theme === 'dark');
       nav.classList.toggle('navbar-light', theme === 'light');
     });
-    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
-      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Svetla tema' : 'Tamna tema');
-      btn.title = theme === 'dark' ? 'Svetla tema' : 'Tamna tema';
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      const isDark = theme === "dark";
+      btn.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>' 
+        : '<i class="fa-solid fa-moon"></i>'; 
+      btn.setAttribute("aria-label", isDark ? "Svetla tema" : "Tamna tema");
+      btn.title = isDark ? "Svetla tema" : "Tamna tema";
     });
   }
   window.toggleTheme = function () {
