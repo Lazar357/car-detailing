@@ -1,25 +1,42 @@
-/* Auto Detailing Barajevo - shared design system */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root {
-    color-scheme: dark;
-    --site-bg: #0c0f14;
-    --site-surface: #141922;
-    --site-surface-2: #1b2230;
-    --site-surface-3: #232c3c;
-    --site-border: #2a3342;
-    --site-border-soft: rgba(255, 255, 255, 0.07);
-    --site-text: #e8edf4;
-    --site-muted: #97a3b6;
-    --site-accent: #f5b301;
-    --site-accent-strong: #ffc72c;
-    --site-accent-soft: rgba(245, 179, 1, 0.13);
-    --site-danger: #ef5350;
-    --site-success: #34c38f;
-    --site-info: #4aa8ff;
-    --site-radius: 16px;
-    --site-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+:root,
+    [data-bs-theme="dark"] {
+  color-scheme: dark;
+  --site-bg: #0c0f14;
+  --site-surface: #141922;
+  --site-surface-2: #1b2230;
+  --site-surface-3: #232c3c;
+  --site-border: #2a3342;
+  --site-border-soft: rgba(255, 255, 255, 0.07);
+  --site-text: #e8edf4;
+  --site-muted: #97a3b6;
+  --site-accent: #f5b301;
+  --site-accent-strong: #ffc72c;
+  --site-accent-soft: rgba(245, 179, 1, 0.13);
+  --site-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
 }
+
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --site-bg: #f5f7fb;
+  --site-surface: #ffffff;
+  --site-surface-2: #f1f4f9;
+  --site-surface-3: #e8edf5;
+  --site-border: #d7deea;
+  --site-border-soft: rgba(16, 24, 40, 0.08);
+  --site-text: #18212f;
+  --site-muted: #5f6f85;
+  --site-accent: #d89a00;
+  --site-accent-strong: #b87f00;
+  --site-accent-soft: rgba(216, 154, 0, 0.12);
+  --site-danger: #dc3545;
+  --site-success: #198754;
+  --site-info: #0d6efd;
+  --site-radius: 16px;
+  --site-shadow: 0 18px 45px rgba(16, 24, 40, 0.10);
+}
+
 
 html {
     scroll-behavior: smooth;
@@ -54,7 +71,7 @@ a:hover {
 
 /* ---------- Navbar ---------- */
 .navbar {
-    background: rgba(10, 13, 18, 0.88) !important;
+    background: color-mix(in srgb, var(--site-bg) 88%, transparent) !important;
     border-bottom: 1px solid var(--site-border-soft);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -72,7 +89,7 @@ a:hover {
 }
 
 .navbar .nav-link {
-    color: #c4cddb !important;
+    color: var(--site-muted) !important;
     font-weight: 500;
     border-radius: 10px;
     padding: 0.45rem 0.8rem !important;
@@ -81,8 +98,8 @@ a:hover {
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-    color: #fff !important;
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--site-text) !important;
+    background: var(--site-border-soft);
 }
 
 .navbar-text {
@@ -131,14 +148,14 @@ a:hover {
 }
 
 .btn-dark-soft {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--site-surface-2);
     border: 1px solid var(--site-border);
     color: var(--site-text);
 }
 
 .btn-dark-soft:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
+    background: var(--site-surface-3);
+    color: var(--site-text);
 }
 
 /* ---------- Surfaces ---------- */
@@ -231,7 +248,7 @@ a:hover {
 /* ---------- Forms ---------- */
 .form-label {
     font-weight: 600;
-    color: #cbd5e1;
+    color: var(--site-muted);
     font-size: 0.86rem;
     letter-spacing: 0.01em;
 }
@@ -263,7 +280,7 @@ a:hover {
 
 input[type="date"],
 input[type="time"] {
-    color-scheme: dark;
+    color-scheme: inherit;
 }
 
 /* ---------- Tables ---------- */
