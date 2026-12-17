@@ -26,9 +26,9 @@ public final class CspNonce {
     public static String policy(String nonce) {
         return String.join("; ",
                 "default-src 'self'",
-                "base-uri 'self'",
+                "base-uri 'none'",
                 "object-src 'none'",
-                "frame-ancestors 'self'",
+                "frame-ancestors 'none'",
                 "form-action 'self'",
                 "img-src 'self' data: https:",
                 "font-src 'self' data:",
