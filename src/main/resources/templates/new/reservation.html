@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezervacija termina - Auto Detailing Barajevo</title>
-    <script>document.documentElement.style.visibility = 'hidden';</script>
-    <script>
+    <script th:nonce="${cspNonce}">document.documentElement.style.visibility = 'hidden';</script>
+    <script th:nonce="${cspNonce}">
         (function () {
             const t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/all.min.css">
-    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html">
+            <a class="navbar-brand" href="/">
                 <i class="fa-solid fa-car me-2"></i>Auto Detailing Barajevo
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -26,9 +26,9 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../customer.html">Korisnici</a></li>
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../reservation.html">Rezervacije</a></li>
-                    <li class="nav-item user-nav-only"><a class="nav-link" href="../index.html#contact">Kontakt</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/customers">Korisnici</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/reservations">Rezervacije</a></li>
+                    <li class="nav-item user-nav-only"><a class="nav-link" href="/#contact">Kontakt</a></li>
                 </ul>
             </div>
             <button type="button" class="btn btn-outline-secondary btn-sm theme-toggle ms-auto ms-lg-2" aria-label="Promeni temu">
@@ -113,7 +113,7 @@
                 <div id="slotStatus" class="form-text mb-4 d-none"></div>
 
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-2">
-                    <a href="../index.html" class="text-muted text-decoration-none">
+                    <a href="/" class="text-muted text-decoration-none">
                         <i class="fa-solid fa-arrow-left me-1"></i>Nazad na početnu
                     </a>
                     <button type="submit" class="btn btn-warning px-4 py-2">
@@ -131,11 +131,11 @@
         </div>
     </footer>
 
-    <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/ui.js"></script>
-    <script src="../js/theme.js"></script>
-    <script src="../js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/ui.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         let currentUser = null;
         let availabilityToken = 0;
 
@@ -258,8 +258,8 @@
                 prefillUserInfo(currentUser);
 
                 const destination = currentUser.role === 'ADMIN'
-                    ? '../reservation.html'
-                    : '../my-bookings.html';
+                    ? '/reservations'
+                    : '/my-bookings';
                 setTimeout(() => window.location.href = destination, 1200);
             } catch (error) {
                 UI.toast(error.message || 'Mrežna greška. Pokušajte ponovo.', 'danger');

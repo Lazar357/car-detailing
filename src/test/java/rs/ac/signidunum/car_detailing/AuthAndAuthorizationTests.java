@@ -338,12 +338,12 @@ class AuthAndAuthorizationTests {
 
     @Test
     void staticPagesAreServed() throws Exception {
-        mockMvc.perform(get("/login.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/register.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/index.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/services/basic.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/services/standard.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/services/premium.html")).andExpect(status().isOk());
-        mockMvc.perform(get("/new/reservation.html")).andExpect(status().isOk());
+        mockMvc.perform(get("/login")).andExpect(status().isOk());
+        mockMvc.perform(get("/register")).andExpect(status().isOk());
+        mockMvc.perform(get("/")).andExpect(status().isOk());
+        mockMvc.perform(get("/services/basic")).andExpect(status().isOk());
+        mockMvc.perform(get("/services/standard")).andExpect(status().isOk());
+        mockMvc.perform(get("/services/premium")).andExpect(status().isOk());
+        mockMvc.perform(get("/reservations/new")).andExpect(status().isOk());
     }
 }

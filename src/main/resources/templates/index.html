@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,10 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="pictures/old/pocetna.jpg">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
-    <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./css/all.min.css">
-    <link rel="stylesheet" href="./css/site.css">
-    <style>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <style th:nonce="${cspNonce}">
         .map-container {
             width: 100%;
             height: 460px;
@@ -47,7 +47,7 @@
             margin-bottom: 1rem;
         }
     </style>
-    <script>
+    <script th:nonce="${cspNonce}">
         (function () {
             const theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', theme);
@@ -57,7 +57,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="./index.html">
+            <a class="navbar-brand" href="/">
                 <i class="fa-solid fa-car me-2"></i>Auto Detailing Barajevo
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -65,8 +65,8 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="./customer.html">Korisnici</a></li>
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="./reservation.html">Rezervacije</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/customers">Korisnici</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/reservations">Rezervacije</a></li>
                     <li class="nav-item user-nav-only"><a class="nav-link" href="#services">Usluge</a></li>
                     <li class="nav-item user-nav-only"><a class="nav-link" href="#gallery-reviews">Galerija</a></li>
                     <li class="nav-item user-nav-only"><a class="nav-link" href="#contact">Kontakt</a></li>
@@ -81,14 +81,14 @@
     <section class="hero">
         <picture class="hero-media" aria-hidden="true">
     <source srcset="pictures/pocetna.avif" type="image/avif">
-    <img src="pictures/old/pocetna.jpg" alt="Pocetna slika stranice" fetchpriority="high" decoding="async">
+    <img src="/pictures/old/pocetna.jpg" alt="Pocetna slika stranice" fetchpriority="high" decoding="async">
   </picture>
         <div class="hero-content">
             <span class="eyebrow mb-3"><i class="fa-solid fa-wand-magic-sparkles"></i> Premium auto detailing</span>
             <h1 class="display-4 mb-3">Vratite sjaj svom automobilu</h1>
             <p class="lead mb-4">Profesionalna nega vozila u Beogradu — od osnovnog pranja do kompletne zaštite laka.</p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a href="./new/reservation.html" class="btn btn-warning btn-lg px-4">
+                <a href="/reservations/new" class="btn btn-warning btn-lg px-4">
                     <i class="fa-solid fa-calendar-plus me-2"></i>Zakaži termin
                 </a>
                 <a href="#services" class="btn btn-outline-light btn-lg px-4">Pogledaj pakete</a>
@@ -101,7 +101,7 @@
             <div class="text-center mb-5">
                 <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Paketi usluga</span>
                 <h2 class="mt-2 fw-bold">Izaberite nivo nege</h2>
-                <p class="text-muted mx-auto" style="max-width: 640px">
+                <p class="text-muted mx-auto section-lead">
                     Svaki paket uključuje pažljivo odabrana sredstva i ručni rad iskusnog tima.
                 </p>
             </div>
@@ -119,8 +119,8 @@
                             </ul>
                             <p class="fw-bold fs-5 mt-auto mb-3">5.000 RSD</p>
                             <div class="d-flex gap-2">
-                                <a href="services/basic.html" class="btn btn-outline-warning flex-grow-1">Detalji</a>
-                                <a href="./new/reservation.html" class="btn btn-warning flex-grow-1">Zakaži</a>
+                                <a href="/services/basic" class="btn btn-outline-warning flex-grow-1">Detalji</a>
+                                <a href="/reservations/new" class="btn btn-warning flex-grow-1">Zakaži</a>
                             </div>
                         </div>
                     </div>
@@ -141,8 +141,8 @@
                             </ul>
                             <p class="fw-bold fs-5 mt-auto mb-3">8.000 RSD</p>
                             <div class="d-flex gap-2">
-                                <a href="services/standard.html" class="btn btn-outline-warning flex-grow-1">Detalji</a>
-                                <a href="./new/reservation.html" class="btn btn-warning flex-grow-1">Zakaži</a>
+                                <a href="/services/standard" class="btn btn-outline-warning flex-grow-1">Detalji</a>
+                                <a href="/reservations/new" class="btn btn-warning flex-grow-1">Zakaži</a>
                             </div>
                         </div>
                     </div>
@@ -160,8 +160,8 @@
                             </ul>
                             <p class="fw-bold fs-5 mt-auto mb-3">12.000 RSD</p>
                             <div class="d-flex gap-2">
-                                <a href="services/premium.html" class="btn btn-outline-warning flex-grow-1">Detalji</a>
-                                <a href="./new/reservation.html" class="btn btn-warning flex-grow-1">Zakaži</a>
+                                <a href="/services/premium" class="btn btn-outline-warning flex-grow-1">Detalji</a>
+                                <a href="/reservations/new" class="btn btn-warning flex-grow-1">Zakaži</a>
                             </div>
                         </div>
                     </div>
@@ -170,7 +170,7 @@
         </div>
     </section>
 
-    <section id="gallery-reviews" class="py-5" style="background: var(--site-surface)">
+    <section id="gallery-reviews" class="py-5 section-surface">
         <div class="container py-4">
             <div class="text-center mb-5">
                 <span class="eyebrow"><i class="fa-solid fa-images"></i> Pre i posle</span>
@@ -178,14 +178,14 @@
             </div>
             <div class="row g-4">
                 <div class="col-md-6">
-                    <img src="pictures/pre-posle1.avif" loading="lazy" class="gallery-img" alt="Pre i posle detailinga">
+                    <img src="/pictures/pre-posle1.avif" loading="lazy" class="gallery-img" alt="Pre i posle detailinga">
                     <blockquote class="blockquote mt-3 mb-0">
                         <p>„Auto izgleda kao nov! Preporučujem 100%.”</p>
                         <footer class="blockquote-footer text-muted mt-2">Nikola, Volkswagen Polo</footer>
                     </blockquote>
                 </div>
                 <div class="col-md-6">
-                    <img src="pictures/pre-posle2.avif" loading="lazy" class="gallery-img" alt="Pre i posle unutrašnjosti">
+                    <img src="/pictures/pre-posle2.avif" loading="lazy" class="gallery-img" alt="Pre i posle unutrašnjosti">
                     <blockquote class="blockquote mt-3 mb-0">
                         <p>„Unutrašnjost je besprekorno čista!”</p>
                         <footer class="blockquote-footer text-muted mt-2">Milica, Ford Focus</footer>
@@ -258,10 +258,10 @@
         </div>
     </footer>
 
-    <script src="./js/bootstrap.bundle.min.js"></script>    
-    <script src="./js/theme.js"></script>
-    <script src="./js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>    
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         document.addEventListener('DOMContentLoaded', () => {
             Auth.initPublicPage();
         });

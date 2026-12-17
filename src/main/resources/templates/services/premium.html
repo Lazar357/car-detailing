@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Detailing - Auto Detailing Barajevo</title>
-    <script>
+    <title>Premium Detailing - Auto Detailing Barajevo</title>
+    <script th:nonce="${cspNonce}">
         (function () {
             const t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/all.min.css">
-    <link rel="stylesheet" href="../css/site.css">
-    <style>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <style th:nonce="${cspNonce}">
         .service-hero {
-            background: linear-gradient(rgba(8,10,14,0.72), rgba(8,10,14,0.86)), url('../pictures/basic.avif');
+            background: linear-gradient(rgba(8,10,14,0.72), rgba(8,10,14,0.86)), url('/pictures/premium.avif');
             background-size: cover;
             background-position: center;
             color: white;
@@ -30,25 +30,30 @@
             color: #ffc107;
             margin-bottom: 20px;
         }
-        footer {
-            background-color: #343a40;
-            color: white;
-            padding: 30px 0;
+        .premium-badge {
+            background-color: #ffc107;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
         }
     </style>
 </head>
 <body>
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html">Auto Detailing Barajevo</a>
+            <a class="navbar-brand" href="/">Auto Detailing Barajevo</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../customer.html">Korisnici</a></li>
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../reservation.html">Rezervacije</a></li>
-                    <li class="nav-item user-nav-only"><a class="nav-link" href="../index.html#contact">Kontakt</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/customers">Korisnici</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/reservations">Rezervacije</a></li>
+                    <li class="nav-item user-nav-only"><a class="nav-link" href="/#contact">Kontakt</a></li>
                 </ul>
             </div>
             <button type="button" class="btn btn-outline-secondary btn-sm theme-toggle ms-auto ms-lg-2" aria-label="Promeni temu">
@@ -59,9 +64,9 @@
 
     <section class="service-hero">
         <div class="container">
-            <h1 class="display-4">Basic Detailing</h1>
-            <p class="lead">Osnovno čišćenje vašeg vozila</p>
-            <a href="../new/reservation.html" class="btn btn-warning btn-lg mt-3">Rezerviši sada</a>
+            <h1 class="display-4">Premium Detailing</h1>
+            <p class="lead">Najviši standard u održavanju vozila</p>
+            <a href="/reservations/new" class="btn btn-warning btn-lg mt-3">Rezerviši sada</a>
         </div>
     </section>
 
@@ -69,51 +74,52 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
-                    <h2 class="mb-4">Šta uključuje Basic paket?</h2>
-                    <p>Naš Basic detailing paket pruža sve što je potrebno za osnovno održavanje vašeg vozila. Idealno za redovno održavanje izgleda vašeg automobila.</p>
+                    <div class="premium-badge">PREMIUM PAKET</div>
+                    <h2 class="mb-4">Najkvalitetnije rešenje za vaše vozilo</h2>
+                    <p>Premium detailing paket je za one koji traže najbolje za svoje vozilo. Naš tim stručnjaka će vratiti sjaj vašem automobilu kao da je nov.</p>
                     
                     <div class="d-flex align-items-start mb-4">
                         <div class="feature-icon me-4">
-                            <i class="fa-solid fa-car"></i>
+                            <i class="fa-solid fa-gem"></i>
                         </div>
                         <div>
-                            <h4>Spoljno pranje</h4>
-                            <p>Kompletno spoljno pranje vozila sa visokokvalitetnim sredstvima za zaštitu boje.</p>
+                            <h4>Detaljno čišćenje</h4>
+                            <p>Potpuno detaljno čišćenje svakog dela vozila sa posebnom pažnjom na detalje.</p>
                         </div>
                     </div>
                     
                     <div class="d-flex align-items-start mb-4">
                         <div class="feature-icon me-4">
-                            <i class="fa-solid fa-water"></i>
+                            <i class="fa-solid fa-soap"></i>
                         </div>
                         <div>
-                            <h4>Čišćenje felni</h4>
-                            <p>Dubinsko čišćenje felni i guma od kočionih prljavština i naslaga.</p>
+                            <h4>Poliranje</h4>
+                            <p>Profesionalno poliranje laka za uklanjanje ogrebotina i vraćanje sjaja.</p>
                         </div>
                     </div>
                     
                     <div class="d-flex align-items-start mb-4">
                         <div class="feature-icon me-4">
-                            <i class="fa-solid fa-wind"></i>
+                            <i class="fa-solid fa-shield-alt"></i>
                         </div>
                         <div>
-                            <h4>Brisanje stakala</h4>
-                            <p>Precizno čišćenje svih stakala sa sredstvima koja ne ostavljaju tragove.</p>
+                            <h4>Zaštita laka</h4>
+                            <p>Nanošenje visokokvalitetnog zaštitnog sredstva za dugotrajnu zaštitu boje.</p>
                         </div>
                     </div>
                 </div>
                 
                 <div class="col-md-6">
                     <picture>
-                        <source srcset="../pictures/basic.avif" type="image/avif" class="img-fluid rounded">
-                        <img src="../pictures/old/basic.jpg" alt="Basic detailing" class="img-fluid rounded" loading="lazy">
+                        <source srcset="../pictures/premium.avif" type="image/avif" class="img-fluid rounded">
+                        <img src="/pictures/old/premium.jpeg" alt="Premium detailing" class="img-fluid rounded" loading="lazy">
                     </picture>
                 </div>
             </div>
             
             <div class="text-center mt-5">
-                <h3 class="mb-4">Cena: 5.000 RSD</h3>
-                <a href="../new/reservation.html" class="btn btn-primary btn-lg px-5">Zakaži termin</a>
+                <h3 class="mb-4">Cena: 12.000 RSD</h3>
+                <a href="/reservations/new" class="btn btn-primary btn-lg px-5">Zakaži termin</a>
             </div>
         </div>
     </section>
@@ -141,10 +147,10 @@
         </div>
     </footer>
 
-    <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/theme.js"></script>
-    <script src="../js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         document.addEventListener('DOMContentLoaded', () => {
             Auth.initPublicPage();
         });

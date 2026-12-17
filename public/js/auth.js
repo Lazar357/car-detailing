@@ -2,8 +2,8 @@
     const TOKEN_KEY = 'authToken';
     const USER_KEY = 'authUser';
 
-    const scriptSrc = document.currentScript ? document.currentScript.getAttribute('src') || '' : '';
-    const ROOT_PREFIX = scriptSrc.startsWith('../') ? '../' : './';
+    // Routes are served by Spring MVC (Thymeleaf). Use absolute app routes.
+    const ROOT_PREFIX = '/';
 
     const isLocalLiveServer =
         window.location.protocol === 'file:' ||
@@ -50,7 +50,7 @@
     }
 
     function getHomeUrlForRole() {
-        return ROOT_PREFIX + 'index.html';
+        return '/';
     }
 
     function getSafeRedirectUrl(fallbackUrl) {
@@ -69,12 +69,12 @@
     }
 
     function buildLoginRedirectUrl() {
-        return ROOT_PREFIX + 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        return '/login?redirect=' + encodeURIComponent(window.location.href);
     }
 
     function logout() {
         clearSession();
-        window.location.replace(ROOT_PREFIX + 'index.html');
+        window.location.replace('/');
     }
 
     function configureHttpClients() {
@@ -152,9 +152,9 @@
         if (user) {
             const isAdmin = user.role === 'ADMIN';
             const roleLabel = isAdmin ? 'Admin' : 'Korisnik';
-            const onMyBookings = window.location.pathname.endsWith('/my-bookings.html');
+            const onMyBookings = window.location.pathname === '/my-bookings' || window.location.pathname.endsWith('/my-bookings.html');
             const myBookingsLink = (!isAdmin && !onMyBookings) ? `
-                <a href="${ROOT_PREFIX}my-bookings.html" class="btn btn-dark-soft btn-sm me-2 mb-2 mb-lg-0">
+                <a href="/my-bookings" class="btn btn-dark-soft btn-sm me-2 mb-2 mb-lg-0">
                     <i class="fa-solid fa-calendar-check me-1"></i>Moje rezervacije
                 </a>` : '';
             item.innerHTML = `
@@ -176,8 +176,8 @@
         } else {
             item.className = 'nav-item d-flex align-items-center gap-2 ms-lg-3 my-2 my-lg-0';
             item.innerHTML = `
-                <a href="${ROOT_PREFIX}login.html" class="btn btn-outline-light btn-sm">Prijava</a>
-                <a href="${ROOT_PREFIX}register.html" class="btn btn-warning btn-sm">Registracija</a>
+                <a href="/login" class="btn btn-outline-light btn-sm">Prijava</a>
+                <a href="/register" class="btn btn-warning btn-sm">Registracija</a>
             `;
             navList.appendChild(item);
         }

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezervacije - Auto Detailing Barajevo</title>
-    <script>document.documentElement.style.visibility = 'hidden';</script>
-    <script>
+    <script th:nonce="${cspNonce}">document.documentElement.style.visibility = 'hidden';</script>
+    <script th:nonce="${cspNonce}">
         (function () {
             const t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./css/all.min.css">
-    <link rel="stylesheet" href="./css/site.css">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="./index.html">
+            <a class="navbar-brand" href="/">
                 <i class="fa-solid fa-car me-2"></i>Auto Detailing Barajevo
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -26,9 +26,9 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="./customer.html">Korisnici</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="./reservation.html">Rezervacije</a></li>
-                    <li class="nav-item user-nav-only"><a class="nav-link" href="./index.html#contact">Kontakt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/customers">Korisnici</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/reservations">Rezervacije</a></li>
+                    <li class="nav-item user-nav-only"><a class="nav-link" href="/#contact">Kontakt</a></li>
                 </ul>
             </div>
             <button type="button" class="btn btn-outline-secondary btn-sm theme-toggle ms-auto ms-lg-2" aria-label="Promeni temu">
@@ -44,7 +44,7 @@
                 <h1 class="h3 mt-2">Rezervacije</h1>
                 <p class="subtitle">Pregled svih termina i upravljanje statusima.</p>
             </div>
-            <a href="./new/reservation.html" class="btn btn-warning">
+            <a href="/reservations/new" class="btn btn-warning">
                 <i class="fa-solid fa-plus me-1"></i>Nova rezervacija
             </a>
         </div>
@@ -112,7 +112,7 @@
             <i class="fa-regular fa-calendar-xmark"></i>
             <h5 id="emptyTitle">Nema rezervacija</h5>
             <p id="emptyText" class="mb-3">Kada korisnici zakažu termin, pojaviće se ovde.</p>
-            <a href="./new/reservation.html" class="btn btn-warning">Dodaj rezervaciju</a>
+            <a href="/reservations/new" class="btn btn-warning">Dodaj rezervaciju</a>
         </div>
 
         <div class="table-responsive d-none" id="tableWrapper">
@@ -140,11 +140,11 @@
         </div>
     </footer>
 
-    <script src="./js/bootstrap.bundle.min.js"></script>
-    <script src="./js/ui.js"></script>
-    <script src="./js/theme.js"></script>
-    <script src="./js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/ui.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         let bookings = [];
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -250,11 +250,11 @@
                     <td></td>
                     <td class="text-end">
                         <div class="d-inline-flex align-items-center gap-2">
-                            <select class="form-select form-select-sm status-select" style="width: 150px"
+                            <select class="form-select form-select-sm status-select status-select-width"
                                     data-id="${booking.id}" aria-label="Promeni status">
                                 ${statusOptions(booking.status)}
                             </select>
-                            <a href="./edit/reservation.html?id=${encodeURIComponent(booking.id)}"
+                            <a href="/reservations/edit?id=${encodeURIComponent(booking.id)}"
                                class="btn btn-sm btn-success" title="Izmeni">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Standard Detailing - Auto Detailing Barajevo</title>
-    <script>
+    <script th:nonce="${cspNonce}">
         (function () {
             const t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/all.min.css">
-    <link rel="stylesheet" href="../css/site.css">
-    <style>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <style th:nonce="${cspNonce}">
         .service-hero {
-            background: linear-gradient(rgba(8,10,14,0.72), rgba(8,10,14,0.86)), url('../pictures/standard.avif');
+            background: linear-gradient(rgba(8,10,14,0.72), rgba(8,10,14,0.86)), url('/pictures/standard.avif');
             background-size: cover;
             background-position: center;
             color: white;
@@ -35,15 +35,15 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html">Auto Detailing Barajevo</a>
+            <a class="navbar-brand" href="/">Auto Detailing Barajevo</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../customer.html">Korisnici</a></li>
-                    <li class="nav-item admin-only d-none"><a class="nav-link" href="../reservation.html">Rezervacije</a></li>
-                    <li class="nav-item user-nav-only"><a class="nav-link" href="../index.html#contact">Kontakt</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/customers">Korisnici</a></li>
+                    <li class="nav-item admin-only d-none"><a class="nav-link" href="/reservations">Rezervacije</a></li>
+                    <li class="nav-item user-nav-only"><a class="nav-link" href="/#contact">Kontakt</a></li>
                 </ul>
             </div>
             <button type="button" class="btn btn-outline-secondary btn-sm theme-toggle ms-auto ms-lg-2" aria-label="Promeni temu">
@@ -56,7 +56,7 @@
         <div class="container">
             <h1 class="display-4">Standard Detailing</h1>
             <p class="lead">Kompletno čišćenje unutrašnjosti i spoljašnjosti</p>
-            <a href="../new/reservation.html" class="btn btn-warning btn-lg mt-3">Rezerviši sada</a>
+            <a href="/reservations/new" class="btn btn-warning btn-lg mt-3">Rezerviši sada</a>
         </div>
     </section>
 
@@ -100,14 +100,14 @@
                 <div class="col-md-6">
                     <picture>
                         <source srcset="../pictures/basic.avif" type="image/avif" class="img-fluid rounded">
-                        <img src="../pictures/old/basic.jpg" alt="Basic detailing" class="img-fluid rounded" loading="lazy">
+                        <img src="/pictures/old/basic.jpg" alt="Basic detailing" class="img-fluid rounded" loading="lazy">
                     </picture>                
                 </div>
             </div>
             
             <div class="text-center mt-5">
                 <h3 class="mb-4">Cena: 8.000 RSD</h3>
-                <a href="../new/reservation.html" class="btn btn-primary btn-lg px-5">Zakaži termin</a>
+                <a href="/reservations/new" class="btn btn-primary btn-lg px-5">Zakaži termin</a>
             </div>
         </div>
     </section>
@@ -135,10 +135,10 @@
         </div>
     </footer>
 
-    <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/theme.js"></script>
-    <script src="../js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         document.addEventListener('DOMContentLoaded', () => {
             Auth.initPublicPage();
         });

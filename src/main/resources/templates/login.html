@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prijava - Auto Detailing Barajevo</title>
-    <script>document.documentElement.style.visibility = 'hidden';</script>
-    <script>
+    <script th:nonce="${cspNonce}">document.documentElement.style.visibility = 'hidden';</script>
+    <script th:nonce="${cspNonce}">
         (function () {
             const t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./css/all.min.css">
-    <link rel="stylesheet" href="./css/site.css">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="./index.html">
+            <a class="navbar-brand" href="/">
                 <i class="fa-solid fa-car text-warning me-2"></i>Auto Detailing Barajevo
             </a>
             <div class="ms-auto d-flex gap-2 align-items-center">
-                <a href="./login.html" class="btn btn-warning btn-sm">Prijava</a>
-                <a href="./register.html" class="btn btn-outline-light btn-sm">Registracija</a>
+                <a href="/login" class="btn btn-warning btn-sm">Prijava</a>
+                <a href="/register" class="btn btn-outline-light btn-sm">Registracija</a>
                 <button type="button" class="btn btn-outline-secondary btn-sm theme-toggle ms-auto ms-lg-2" aria-label="Promeni temu">
                     <i class="fa-solid fa-sun"></i>
                 </button>
@@ -35,8 +35,7 @@
         <div class="container">
             <div class="auth-card">
                 <div class="text-center mb-4">
-                    <div class="d-inline-flex align-items-center justify-content-center mb-3"
-                         style="width: 3.4rem; height: 3.4rem; border-radius: 14px; background: var(--site-accent-soft);">
+                    <div class="auth-icon-badge d-inline-flex align-items-center justify-content-center mb-3">
                         <i class="fa-solid fa-right-to-bracket fa-lg text-warning"></i>
                     </div>
                     <h2 class="mb-1 fw-bold">Dobrodošli nazad</h2>
@@ -74,7 +73,7 @@
 
                 <div class="text-center">
                     <span class="text-muted">Nemate nalog?</span>
-                    <a href="./register.html" id="registerLink" class="link-warning ms-1 fw-semibold">Registrujte se</a>
+                    <a href="/register" id="registerLink" class="link-warning ms-1 fw-semibold">Registrujte se</a>
                 </div>
             </div>
         </div>
@@ -86,17 +85,17 @@
         </div>
     </footer>
 
-    <script src="./js/bootstrap.bundle.min.js"></script>
-    <script src="./js/theme.js"></script>
-    <script src="./js/auth.js"></script>
-    <script>
+    <script src="/js/bootstrap.bundle.min.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/theme.js" th:nonce="${cspNonce}"></script>
+    <script src="/js/auth.js" th:nonce="${cspNonce}"></script>
+    <script th:nonce="${cspNonce}">
         document.addEventListener('DOMContentLoaded', async () => {
             const redirected = await Auth.redirectIfAuthenticated();
             if (redirected) return;
             const params = new URLSearchParams(window.location.search);
             const target = params.get('redirect');
             if (target) {
-                document.getElementById('registerLink').href = './register.html?redirect=' + encodeURIComponent(target);
+                document.getElementById('registerLink').href = '/register?redirect=' + encodeURIComponent(target);
             }
         });
 

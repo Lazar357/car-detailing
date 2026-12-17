@@ -590,3 +590,15 @@ footer hr {
         margin-top: 1.25rem;
     }
 }
+
+/* CSP refactor helpers (moved from inline styles) */
+.section-lead { max-width: 640px; }
+.section-surface { background: var(--site-surface); }
+.auth-icon-badge {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 14px;
+  background: var(--site-accent-soft);
+}
+.auth-card-wide { max-width: 560px; }
+.status-select-width { width: 150px; }
